@@ -5,7 +5,7 @@ import { HudOverlay } from './ui/HudOverlay'
 import './index.css'
 
 const projects = [
-  { number: '01', name: 'VEYRA', type: 'CINEMA DISCOVERY PLATFORM', description: 'A cinematic place to discover films and television, with a growing collection of discovery and playback experiments.', tags: 'REACT / TYPESCRIPT / API DESIGN', href: 'https://github.com/nidashay' },
+  { number: '01', name: 'VEYRA', type: 'CINEMA DISCOVERY PLATFORM', description: 'A cinematic place to discover films and television, with a growing collection of discovery and playback experiments.', tags: 'REACT / TYPESCRIPT / API DESIGN', href: 'https://github.com/nidashay/Veyra' },
   { number: '02', name: 'BATCH2BASH', type: 'DEVELOPER TOOLING', description: 'A utility project from my experiments with scripting, automation and practical developer workflows.', tags: 'PYTHON / BASH / AUTOMATION', href: 'https://github.com/nidashay/Batch2Bash' },
   { number: '03', name: 'POPFLIX', type: 'MEDIA & INTERFACE EXPERIMENT', description: 'An earlier exploration of media discovery and building interfaces around things people love to watch.', tags: 'JAVASCRIPT / WEB / MEDIA', href: 'https://github.com/nidashay/Popflix' },
   { number: '04', name: 'HIANIME CLI', type: 'OPEN SOURCE CLI', description: 'A command-line project exploring ways to bring media discovery workflows into the terminal.', tags: 'CLI / TYPESCRIPT / OPEN SOURCE', href: 'https://github.com/nidashay/hianime-cli' },
