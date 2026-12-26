@@ -5,9 +5,10 @@ import { HudOverlay } from './ui/HudOverlay'
 import './index.css'
 
 const projects = [
-  { number: '01', name: 'VEYRA', type: 'CINEMA DISCOVERY PLATFORM', description: 'A cinematic home for discovering films and television. Built with a focus on thoughtful interfaces and the details between the frames.', tags: 'REACT / TYPESCRIPT / API DESIGN', href: 'https://github.com/nidashay' },
-  { number: '02', name: 'ASTA', type: 'AUTONOMOUS SECURITY RESEARCH', description: 'An exploration into AI-assisted vulnerability remediation and verification — making security workflows more actionable.', tags: 'PYTHON / LINUX / SECURITY', href: 'https://github.com/nidashay' },
-  { number: '03', name: 'HOSHIMI', type: 'OPEN SOURCE EXPERIMENTS', description: 'Small experiments, useful tools and curious ideas shaped into working software.', tags: 'C / PYTHON / WEB', href: 'https://github.com/nidashay' },
+  { number: '01', name: 'VEYRA', type: 'CINEMA DISCOVERY PLATFORM', description: 'A cinematic place to discover films and television, with a growing collection of discovery and playback experiments.', tags: 'REACT / TYPESCRIPT / API DESIGN', href: 'https://github.com/nidashay' },
+  { number: '02', name: 'BATCH2BASH', type: 'DEVELOPER TOOLING', description: 'A utility project from my experiments with scripting, automation and practical developer workflows.', tags: 'PYTHON / BASH / AUTOMATION', href: 'https://github.com/nidashay/Batch2Bash' },
+  { number: '03', name: 'POPFLIX', type: 'MEDIA & INTERFACE EXPERIMENT', description: 'An earlier exploration of media discovery and building interfaces around things people love to watch.', tags: 'JAVASCRIPT / WEB / MEDIA', href: 'https://github.com/nidashay/Popflix' },
+  { number: '04', name: 'HIANIME CLI', type: 'OPEN SOURCE CLI', description: 'A command-line project exploring ways to bring media discovery workflows into the terminal.', tags: 'CLI / TYPESCRIPT / OPEN SOURCE', href: 'https://github.com/nidashay/hianime-cli' },
 ]
 
 function App() {
@@ -41,11 +42,12 @@ function App() {
       <div id="scene-root" aria-hidden="true" />
       <main className="experience" id="top">
         <section className="chapter chapter-hero" id="surface">
-          <div className="eyebrow"><span className="pulse-dot" /> INDEPENDENT DEVELOPER / KENYA</div>
+          <div className="eyebrow"><span className="pulse-dot" /> SYSTEMS PROGRAMMER / CYBERSECURITY ENTHUSIAST</div>
           <div className="hero-copy">
             <p className="overline">A LITTLE CURIOSITY GOES A LONG WAY</p>
             <h1>Clinton<br /><em>Gethi.</em></h1>
-            <p className="hero-intro">I build things for the web, explore the edges of technology, and follow interesting questions a little too far.</p>
+            <p className="hero-intro">Self-taught developer from Kenya. I work close to the metal, explore reverse engineering, build games and tools, and follow interesting questions a little too far.</p>
+            <div className="hero-links"><a href="https://github.com/nidashay" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://youtube.com/@dumb_nidashay" target="_blank" rel="noreferrer">YOUTUBE ↗</a><a href="https://app.hackthebox.com/profile/1149480" target="_blank" rel="noreferrer">HACK THE BOX ↗</a></div>
             <a className="text-link" href="#twilight">BEGIN THE DESCENT <span>↘</span></a>
           </div>
           <div className="hero-aside"><span>01 — 05</span><span>SCROLL TO EXPLORE</span><span className="vertical-label">A DIGITAL FIELD JOURNAL</span></div>
@@ -57,8 +59,8 @@ function App() {
           <div className="chapter-content">
             <p className="overline">A DEVELOPER IN CONSTANT MOTION</p>
             <h2>Drawn to the<br /><em>unknown.</em></h2>
-            <p className="body-copy">I'm Clinton — a developer and technology enthusiast who loves turning ideas into things you can actually use. My interests move between software engineering, cybersecurity, creative coding and the occasional rabbit hole.</p>
-            <p className="body-copy muted">I believe the best way to understand a system is to build with it, take it apart, and ask better questions.</p>
+            <p className="body-copy">I'm Clinton — a systems programmer and cybersecurity enthusiast based in Embu, Kenya. I spend my time diving into low-level code, reversing binaries, and building custom tools. I'm also the founder of Gum Bee Tech.</p>
+            <p className="body-copy muted">“Society is the error I am just trying to debug it; One project at a time; Code Till I Die.”</p>
           </div>
           <div className="coordinate-note"><span>FIELD NOTE 001</span><p>Curiosity is a renewable resource.</p></div>
         </section>
@@ -79,7 +81,7 @@ function App() {
           <div className="section-meta"><span>03 / THE ABYSS</span><span>4,000 METRES</span></div>
           <div className="chapter-content">
             <p className="overline">TOOLS OF THE TRADE</p><h2>Always<br /><em>experimenting.</em></h2>
-            <div className="skill-grid"><div><span>01</span><strong>LANGUAGES</strong><p>Python · C · TypeScript · JavaScript</p></div><div><span>02</span><strong>BUILDING</strong><p>React · Vite · Node.js · APIs</p></div><div><span>03</span><strong>EXPLORING</strong><p>Linux · Cybersecurity · WebGL</p></div><div><span>04</span><strong>APPROACH</strong><p>Open source · Iteration · Curiosity</p></div></div>
+            <div className="skill-grid"><div><span>01</span><strong>LANGUAGES</strong><p>C · Python · Bash · TypeScript</p></div><div><span>02</span><strong>BUILDING</strong><p>Docker · Linux · Neovim · Git</p></div><div><span>03</span><strong>EXPLORING</strong><p>Reverse engineering · Networking · Game dev</p></div><div><span>04</span><strong>APPROACH</strong><p>Low-level programming · Tool building · Research</p></div></div>
           </div>
         </section>
 
@@ -89,7 +91,7 @@ function App() {
             <p className="overline">END OF THE KNOWN MAP</p><h2>Let's make<br /><em>something.</em></h2>
             <p className="body-copy">Have an interesting idea, a challenging problem, or just want to talk about technology? My inbox is open.</p>
             <a className="contact-link" href="mailto:hello@clintongethi.fun">SAY HELLO <span>↗</span></a>
-            <div className="social-links"><a href="https://github.com/nidashay" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://instagram.com/clint_be_me" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://tiktok.com/@clint_be_me" target="_blank" rel="noreferrer">TIKTOK ↗</a></div>
+            <div className="social-links"><a href="https://github.com/nidashay" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://youtube.com/@dumb_nidashay" target="_blank" rel="noreferrer">YOUTUBE ↗</a><a href="https://instagram.com/clint_be_me" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://tiktok.com/@clint_be_me" target="_blank" rel="noreferrer">TIKTOK ↗</a><a href="https://twitch.tv/dumb_nidashay" target="_blank" rel="noreferrer">TWITCH ↗</a></div>
           </div>
           <footer className="site-footer"><span>© 2026 CLINTON GETHI</span><span>BUILT WITH CURIOSITY & A LITTLE DEPTH.</span><a href="#top">BACK TO SURFACE ↑</a></footer>
         </section>
