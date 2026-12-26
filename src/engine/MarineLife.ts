@@ -139,7 +139,7 @@ export class MarineLife {
       const fleeing = fish.fleeing > 0 && safeTime - fish.fleeing < 2.2
       const scatter = fleeing ? (safeTime - fish.fleeing) * 3.8 : 0
       fish.group.position.set(
-        fish.base.x + Math.sin(t * 0.48) * 1.6 + (fleeing ? scatter : 0),
+        fish.base.x + Math.sin(t * 0.48) * 1.6 + THREE.MathUtils.clamp(velocity * 0.0003, -0.35, 0.35) + (fleeing ? scatter : 0),
         fish.base.y + Math.sin(t * 1.15) * 0.42,
         fish.base.z + Math.cos(t * 0.38) * 0.7 + scroll * 1.2
       )
