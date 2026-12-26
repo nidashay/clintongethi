@@ -3,6 +3,7 @@ import causticsVertex from '../shaders/caustics.vert?raw'
 import causticsFragment from '../shaders/caustics.frag?raw'
 import { MarineSnow } from './Particles'
 import { WaveField } from './WaveField'
+import { MarineLife } from './MarineLife'
 import { milestones } from '../data/milestones'
 
 export class SceneManager {
@@ -13,6 +14,7 @@ export class SceneManager {
   private material: THREE.ShaderMaterial
   private snow: MarineSnow
   private waves: WaveField
+  private marineLife: MarineLife
   private clock = new THREE.Clock()
   private frame = 0
   private progress = 0
@@ -51,6 +53,7 @@ export class SceneManager {
     this.scene.add(this.camera)
     this.snow = new MarineSnow(this.scene, window.innerWidth < 700 ? 1500 : 2600)
     this.waves = new WaveField(this.camera)
+    this.marineLife = new MarineLife(this.scene, window.innerWidth < 700 ? 13 : 22)
     this.resizeObserver = new ResizeObserver(this.resize)
     this.resizeObserver.observe(this.host)
     this.resize()
@@ -94,6 +97,7 @@ export class SceneManager {
     this.material.uniforms.uVelocity.value = this.velocity
     this.snow.update(this.reducedMotion ? 0 : elapsed, this.progress, this.velocity)
     this.waves.update(elapsed, this.progress, this.velocity, this.reducedMotion)
+    this.marineLife.update(this.reducedMotion ? 0 : elapsed, this.progress, this.velocity)
     this.renderer.render(this.scene, this.camera)
   }
 
@@ -102,6 +106,7 @@ export class SceneManager {
     this.resizeObserver.disconnect()
     this.snow.dispose()
     this.waves.dispose()
+    this.marineLife.dispose()
     this.material.dispose()
     this.renderer.dispose()
     this.renderer.domElement.remove()
