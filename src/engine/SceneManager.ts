@@ -53,7 +53,7 @@ export class SceneManager {
     this.scene.add(this.camera)
     this.snow = new MarineSnow(this.scene, window.innerWidth < 700 ? 1500 : 2600)
     this.waves = new WaveField(this.camera)
-    this.marineLife = new MarineLife(this.scene, window.innerWidth < 700 ? 13 : 22)
+    this.marineLife = new MarineLife(this.scene, this.camera, window.innerWidth < 700 ? 13 : 22)
     this.resizeObserver = new ResizeObserver(this.resize)
     this.resizeObserver.observe(this.host)
     this.resize()
@@ -97,7 +97,7 @@ export class SceneManager {
     this.material.uniforms.uVelocity.value = this.velocity
     this.snow.update(this.reducedMotion ? 0 : elapsed, this.progress, this.velocity)
     this.waves.update(elapsed, this.progress, this.velocity, this.reducedMotion)
-    this.marineLife.update(this.reducedMotion ? 0 : elapsed, this.progress, this.velocity)
+    this.marineLife.update(this.reducedMotion ? 0 : elapsed, this.velocity)
     this.renderer.render(this.scene, this.camera)
   }
 
