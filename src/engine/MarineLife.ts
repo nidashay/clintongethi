@@ -137,7 +137,7 @@ export class MarineLife {
     this.attackStarted = time
   }
 
-  update(time: number, scroll: number, velocity: number): void {
+  update(time: number, velocity: number): void {
     const safeTime = time
     for (const fish of this.fish) {
       if (!fish.alive) continue
