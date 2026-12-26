@@ -92,6 +92,7 @@ function makePredator(kind: PredatorKind): THREE.Group {
 
 export class MarineLife {
   private readonly scene: THREE.Scene
+  private readonly camera: THREE.Camera
   private readonly fish: Fish[] = []
   private predator: THREE.Group | null = null
   private predatorKind: PredatorKind | null = null
@@ -101,13 +102,18 @@ export class MarineLife {
   private lastKind: PredatorKind | null = null
   private readonly kinds: PredatorKind[] = ['shark', 'squid', 'barracuda', 'orca']
 
-  constructor(scene: THREE.Scene, count = 22) {
+  constructor(scene: THREE.Scene, camera: THREE.Camera, count = 22) {
     this.scene = scene
+    this.camera = camera
+    this.scene.add(new THREE.HemisphereLight(0xbceeff, 0x102c3a, 2.0))
+    const keyLight = new THREE.DirectionalLight(0xe4f8ff, 2.2)
+    keyLight.position.set(-4, 8, 10)
+    this.scene.add(keyLight)
     for (let i = 0; i < count; i++) {
       const scale = 0.58 + Math.random() * 0.85
       const group = makeFish(palette[i % palette.length], scale)
-      const base = new THREE.Vector3((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 11, -2 - Math.random() * 17)
-      group.position.copy(base)
+      const base = new THREE.Vector3((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 6.5, -5 - Math.random() * 10)
+      group.position.set(this.camera.position.x + base.x, this.camera.position.y + base.y, this.camera.position.z + base.z)
       scene.add(group)
       this.fish.push({ group, phase: Math.random() * Math.PI * 2, speed: 0.35 + Math.random() * 0.7, radius: scale, base, fleeing: 0, alive: true })
     }
@@ -125,7 +131,7 @@ export class MarineLife {
     this.lastKind = this.predatorKind
     this.predator = makePredator(this.predatorKind)
     this.predator.scale.setScalar(this.predatorKind === 'squid' ? 0.9 : 0.82)
-    this.predator.position.set(-14, this.target.base.y, this.target.base.z - 1)
+    this.predator.position.set(this.camera.position.x - 14, this.camera.position.y + this.target.base.y, this.camera.position.z + this.target.base.z - 1)
     this.scene.add(this.predator)
     this.target.fleeing = time
     this.attackStarted = time
@@ -139,9 +145,9 @@ export class MarineLife {
       const fleeing = fish.fleeing > 0 && safeTime - fish.fleeing < 2.2
       const scatter = fleeing ? (safeTime - fish.fleeing) * 3.8 : 0
       fish.group.position.set(
-        fish.base.x + Math.sin(t * 0.48) * 1.6 + THREE.MathUtils.clamp(velocity * 0.0003, -0.35, 0.35) + (fleeing ? scatter : 0),
-        fish.base.y + Math.sin(t * 1.15) * 0.42,
-        fish.base.z + Math.cos(t * 0.38) * 0.7 + scroll * 1.2
+        this.camera.position.x + fish.base.x + Math.sin(t * 0.48) * 1.6 + THREE.MathUtils.clamp(velocity * 0.0003, -0.35, 0.35) + (fleeing ? scatter : 0),
+        this.camera.position.y + fish.base.y + Math.sin(t * 1.15) * 0.42,
+        this.camera.position.z + fish.base.z + Math.cos(t * 0.38) * 0.7
       )
       fish.group.rotation.y = Math.sin(t * 0.48) * 0.13
       fish.group.rotation.z = Math.sin(t * 1.15) * 0.08
@@ -155,7 +161,7 @@ export class MarineLife {
       const targetPos = this.target.group.position
       const direction = this.predatorKind === 'squid' ? 1 : 1
       const approach = THREE.MathUtils.smoothstep(elapsed, 0.2, 3.1)
-      this.predator.position.x = THREE.MathUtils.lerp(-14, targetPos.x + 0.5, approach)
+      this.predator.position.x = THREE.MathUtils.lerp(this.camera.position.x - 14, targetPos.x + 0.5, approach)
       this.predator.position.y = targetPos.y + Math.sin(elapsed * 2.3) * 0.3
       this.predator.position.z = targetPos.z - 0.6
       this.predator.rotation.z = Math.sin(elapsed * 1.7) * 0.07
