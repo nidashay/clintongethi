@@ -1,64 +1,101 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
-import TerminalWindow from './components/TerminalWindow';
-import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import HTB from './pages/HTB';
-import './index.css';
+import { useEffect } from 'react'
+import { SceneManager } from './engine/SceneManager'
+import { ScrollController } from './engine/ScrollController'
+import { HudOverlay } from './ui/HudOverlay'
+import './index.css'
 
-const AppContent: React.FC = () => {
-  const location = useLocation();
-  
-  // Map paths to terminal paths for the window header
-  const getPath = (pathname: string) => {
-    switch (pathname) {
-      case '/': return '~';
-      case '/about': return '~/about';
-      case '/projects': return '~/projects';
-      case '/htb': return '~/htb';
-      default: return '~';
+const projects = [
+  { number: '01', name: 'VEYRA', type: 'CINEMA DISCOVERY PLATFORM', description: 'A cinematic home for discovering films and television. Built with a focus on thoughtful interfaces and the details between the frames.', tags: 'REACT / TYPESCRIPT / API DESIGN', href: 'https://github.com/nidashay' },
+  { number: '02', name: 'ASTA', type: 'AUTONOMOUS SECURITY RESEARCH', description: 'An exploration into AI-assisted vulnerability remediation and verification — making security workflows more actionable.', tags: 'PYTHON / LINUX / SECURITY', href: 'https://github.com/nidashay' },
+  { number: '03', name: 'HOSHIMI', type: 'OPEN SOURCE EXPERIMENTS', description: 'Small experiments, useful tools and curious ideas shaped into working software.', tags: 'C / PYTHON / WEB', href: 'https://github.com/nidashay' },
+]
+
+function App() {
+  useEffect(() => {
+    const host = document.getElementById('scene-root')
+    if (!host) return
+    let scene: SceneManager
+    let scroll: ScrollController
+    let hud: HudOverlay
+    try {
+      scene = new SceneManager(host)
+      hud = new HudOverlay(document.body)
+      scroll = new ScrollController((state) => {
+        scene.setScroll(state.progress, state.velocity)
+        hud.update(state.progress)
+      })
+    } catch (error) {
+      console.error('WebGL experience could not initialise:', error)
+      host.classList.add('scene-fallback')
+      return
     }
-  };
+    return () => {
+      scroll.destroy()
+      hud.dispose()
+      scene.dispose()
+    }
+  }, [])
 
   return (
-    <div className="scanline" style={{ minHeight: '100vh', padding: '1rem' }}>
-      <TerminalWindow path={getPath(location.pathname)}>
-        <Navbar />
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/htb" element={<HTB />} />
-          </Routes>
-        </AnimatePresence>
-        
-        <footer style={{ 
-          marginTop: '3rem', 
-          paddingTop: '1.5rem', 
-          borderTop: '1px solid var(--border-muted)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          fontSize: '11px',
-          color: 'var(--text-muted)'
-        }}>
-          <span>© 2026 Clinton Gethi | GumBee Tech</span>
-          <span>built with ❤️ & too many hours of debugging</span>
-        </footer>
-      </TerminalWindow>
-    </div>
-  );
-};
+    <>
+      <div id="scene-root" aria-hidden="true" />
+      <main className="experience" id="top">
+        <section className="chapter chapter-hero" id="surface">
+          <div className="eyebrow"><span className="pulse-dot" /> INDEPENDENT DEVELOPER / KENYA</div>
+          <div className="hero-copy">
+            <p className="overline">A LITTLE CURIOSITY GOES A LONG WAY</p>
+            <h1>Clinton<br /><em>Gethi.</em></h1>
+            <p className="hero-intro">I build things for the web, explore the edges of technology, and follow interesting questions a little too far.</p>
+            <a className="text-link" href="#twilight">BEGIN THE DESCENT <span>↘</span></a>
+          </div>
+          <div className="hero-aside"><span>01 — 05</span><span>SCROLL TO EXPLORE</span><span className="vertical-label">A DIGITAL FIELD JOURNAL</span></div>
+          <div className="chapter-foot"><span>EST. 2008 / ALWAYS LEARNING</span><span>LAT 00° / LONG 37°</span></div>
+        </section>
 
-const App: React.FC = () => {
-  return (
-    <Router>
-      <AppContent />
-    </Router>
-  );
-};
+        <section className="chapter chapter-about" id="twilight">
+          <div className="section-meta"><span>01 / THE TWILIGHT ZONE</span><span>200 METRES</span></div>
+          <div className="chapter-content">
+            <p className="overline">A DEVELOPER IN CONSTANT MOTION</p>
+            <h2>Drawn to the<br /><em>unknown.</em></h2>
+            <p className="body-copy">I'm Clinton — a developer and technology enthusiast who loves turning ideas into things you can actually use. My interests move between software engineering, cybersecurity, creative coding and the occasional rabbit hole.</p>
+            <p className="body-copy muted">I believe the best way to understand a system is to build with it, take it apart, and ask better questions.</p>
+          </div>
+          <div className="coordinate-note"><span>FIELD NOTE 001</span><p>Curiosity is a renewable resource.</p></div>
+        </section>
 
-export default App;
+        <section className="chapter chapter-projects" id="midnight">
+          <div className="section-meta"><span>02 / THE MIDNIGHT ZONE</span><span>1,000 METRES</span></div>
+          <div className="chapter-content project-heading"><p className="overline">SELECTED EXPEDITIONS</p><h2>Things I've<br /><em>made.</em></h2><p className="body-copy">A few things pulled up from the depths. Some are ongoing, all are learning experiences.</p></div>
+          <div className="project-list">
+            {projects.map((project) => (
+              <a className="project-row" href={project.href} target="_blank" rel="noreferrer" key={project.number}>
+                <span className="project-number">{project.number}</span><div className="project-main"><span className="project-type">{project.type}</span><h3>{project.name}</h3><p>{project.description}</p><span className="project-tags">{project.tags}</span></div><span className="project-arrow">↗</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="chapter chapter-lab" id="abyss">
+          <div className="section-meta"><span>03 / THE ABYSS</span><span>4,000 METRES</span></div>
+          <div className="chapter-content">
+            <p className="overline">TOOLS OF THE TRADE</p><h2>Always<br /><em>experimenting.</em></h2>
+            <div className="skill-grid"><div><span>01</span><strong>LANGUAGES</strong><p>Python · C · TypeScript · JavaScript</p></div><div><span>02</span><strong>BUILDING</strong><p>React · Vite · Node.js · APIs</p></div><div><span>03</span><strong>EXPLORING</strong><p>Linux · Cybersecurity · WebGL</p></div><div><span>04</span><strong>APPROACH</strong><p>Open source · Iteration · Curiosity</p></div></div>
+          </div>
+        </section>
+
+        <section className="chapter chapter-contact" id="hadal">
+          <div className="section-meta"><span>04 / THE HADAL ZONE</span><span>8,000 METRES</span></div>
+          <div className="chapter-content">
+            <p className="overline">END OF THE KNOWN MAP</p><h2>Let's make<br /><em>something.</em></h2>
+            <p className="body-copy">Have an interesting idea, a challenging problem, or just want to talk about technology? My inbox is open.</p>
+            <a className="contact-link" href="mailto:hello@clintongethi.fun">SAY HELLO <span>↗</span></a>
+            <div className="social-links"><a href="https://github.com/nidashay" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://instagram.com/clint_be_me" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://tiktok.com/@clint_be_me" target="_blank" rel="noreferrer">TIKTOK ↗</a></div>
+          </div>
+          <footer className="site-footer"><span>© 2026 CLINTON GETHI</span><span>BUILT WITH CURIOSITY & A LITTLE DEPTH.</span><a href="#top">BACK TO SURFACE ↑</a></footer>
+        </section>
+      </main>
+    </>
+  )
+}
+
+export default App
