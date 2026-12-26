@@ -5,6 +5,7 @@ import { MarineSnow } from './Particles'
 import { milestones } from '../data/milestones'
 
 export class SceneManager {
+  private readonly host: HTMLElement
   private renderer: THREE.WebGLRenderer
   private scene = new THREE.Scene()
   private camera = new THREE.PerspectiveCamera(54, 1, 0.1, 240)
@@ -18,7 +19,8 @@ export class SceneManager {
   private reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   private resizeObserver: ResizeObserver
 
-  constructor(private host: HTMLElement) {
+  constructor(host: HTMLElement) {
+    this.host = host
     this.renderer = new THREE.WebGLRenderer({ alpha: false, antialias: window.devicePixelRatio < 2, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     this.renderer.setSize(window.innerWidth, window.innerHeight)
