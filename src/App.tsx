@@ -1,7 +1,4 @@
 import { useEffect } from 'react'
-import { SceneManager } from './engine/SceneManager'
-import { ScrollController } from './engine/ScrollController'
-import { HudOverlay } from './ui/HudOverlay'
 import './index.css'
 
 const projects = [
@@ -15,25 +12,34 @@ function App() {
   useEffect(() => {
     const host = document.getElementById('scene-root')
     if (!host) return
-    let scene: SceneManager
-    let scroll: ScrollController
-    let hud: HudOverlay
-    try {
-      scene = new SceneManager(host)
-      hud = new HudOverlay(document.body)
-      scroll = new ScrollController((state) => {
+    let disposed = false
+    let cleanup: (() => void) | undefined
+
+    void Promise.all([
+      import('./engine/SceneManager'),
+      import('./engine/ScrollController'),
+      import('./ui/HudOverlay'),
+    ]).then(([sceneModule, scrollModule, hudModule]) => {
+      if (disposed) return
+      const scene = new sceneModule.SceneManager(host)
+      const hud = new hudModule.HudOverlay(document.body)
+      const scroll = new scrollModule.ScrollController((state) => {
         scene.setScroll(state.progress, state.velocity)
         hud.update(state.progress)
       })
-    } catch (error) {
+      cleanup = () => {
+        scroll.destroy()
+        hud.dispose()
+        scene.dispose()
+      }
+    }).catch((error: unknown) => {
       console.error('WebGL experience could not initialise:', error)
       host.classList.add('scene-fallback')
-      return
-    }
+    })
+
     return () => {
-      scroll.destroy()
-      hud.dispose()
-      scene.dispose()
+      disposed = true
+      cleanup?.()
     }
   }, [])
 
